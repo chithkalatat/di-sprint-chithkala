@@ -70,42 +70,66 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary-glow: var(--primary-glow);
+  --color-delivered: var(--delivered);
+  --color-delivered-soft: var(--delivered-soft);
+  --color-delivered-strong: var(--delivered-strong);
+  --color-pending: var(--pending);
+  --color-pending-soft: var(--pending-soft);
+  --color-pending-strong: var(--pending-strong);
+  --color-paused: var(--paused);
+  --color-paused-soft: var(--paused-soft);
+  --color-paused-strong: var(--paused-strong);
+  --color-on-status: var(--on-status);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px color-mix(in oklab, var(--primary) 8%, transparent), 0 8px 24px -12px color-mix(in oklab, var(--primary) 22%, transparent);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.985 0.012 150);
+  --foreground: oklch(0.22 0.04 160);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.22 0.04 160);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
+  --popover-foreground: oklch(0.22 0.04 160);
+  --primary: oklch(0.5 0.13 152);
+  --primary-glow: oklch(0.86 0.1 150);
+  --primary-foreground: oklch(0.99 0.01 150);
+  --secondary: oklch(0.95 0.035 150);
+  --secondary-foreground: oklch(0.3 0.07 155);
+  --muted: oklch(0.96 0.015 150);
+  --muted-foreground: oklch(0.47 0.03 160);
+  --accent: oklch(0.94 0.04 150);
+  --accent-foreground: oklch(0.28 0.07 155);
+  --destructive: oklch(0.56 0.22 27);
+  --destructive-foreground: oklch(0.985 0.003 248);
+  --border: oklch(0.91 0.025 150);
+  --input: oklch(0.88 0.03 150);
+  --ring: oklch(0.5 0.13 152);
+  --delivered: oklch(0.55 0.15 150);
+  --delivered-soft: oklch(0.94 0.06 150);
+  --delivered-strong: oklch(0.37 0.11 150);
+  --pending: oklch(0.7 0.17 55);
+  --pending-soft: oklch(0.95 0.06 75);
+  --pending-strong: oklch(0.45 0.13 50);
+  --paused: oklch(0.52 0.19 300);
+  --paused-soft: oklch(0.94 0.045 300);
+  --paused-strong: oklch(0.4 0.17 300);
+  --on-status: oklch(0.99 0.005 150);
+  --chart-1: oklch(0.55 0.15 150);
+  --chart-2: oklch(0.7 0.17 55);
+  --chart-3: oklch(0.52 0.19 300);
   --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --chart-5: oklch(0.6 0.118 184.704);
+  --sidebar: oklch(0.975 0.015 150);
+  --sidebar-foreground: oklch(0.22 0.04 160);
+  --sidebar-primary: oklch(0.5 0.13 152);
+  --sidebar-primary-foreground: oklch(0.99 0.01 150);
+  --sidebar-accent: oklch(0.94 0.04 150);
+  --sidebar-accent-foreground: oklch(0.28 0.07 155);
+  --sidebar-border: oklch(0.91 0.025 150);
+  --sidebar-ring: oklch(0.5 0.13 152);
 }
 
 .dark {
@@ -152,5 +176,6 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
 }

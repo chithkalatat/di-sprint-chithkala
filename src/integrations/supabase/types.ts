@@ -14,16 +14,264 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      app_settings: {
+        Row: {
+          id: boolean
+          price_per_litre: number
+          route_name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          price_per_litre?: number
+          route_name?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          price_per_litre?: number
+          route_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      deliveries: {
+        Row: {
+          delivered_at: string
+          delivered_by: string | null
+          delivery_date: string
+          household_id: string
+          id: string
+          litres: number
+          price_per_litre: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          delivered_at?: string
+          delivered_by?: string | null
+          delivery_date: string
+          household_id: string
+          id?: string
+          litres: number
+          price_per_litre: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          delivered_at?: string
+          delivered_by?: string | null
+          delivery_date?: string
+          household_id?: string
+          id?: string
+          litres?: number
+          price_per_litre?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deliveries_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      households: {
+        Row: {
+          active: boolean
+          address: string
+          created_at: string
+          daily_litres: number
+          id: string
+          name: string
+          route_order: number
+          updated_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          address?: string
+          created_at?: string
+          daily_litres: number
+          id?: string
+          name: string
+          route_order?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          active?: boolean
+          address?: string
+          created_at?: string
+          daily_litres?: number
+          id?: string
+          name?: string
+          route_order?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      pauses: {
+        Row: {
+          cancelled_at: string | null
+          created_at: string
+          created_by: string | null
+          end_date: string
+          household_id: string
+          id: string
+          start_date: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancelled_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          end_date: string
+          household_id: string
+          id?: string
+          start_date: string
+          updated_at?: string
+        }
+        Update: {
+          cancelled_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          end_date?: string
+          household_id?: string
+          id?: string
+          start_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pauses_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_pause: {
+        Args: { _end: string; _household_id: string; _start: string }
+        Returns: {
+          cancelled_at: string | null
+          created_at: string
+          created_by: string | null
+          end_date: string
+          household_id: string
+          id: string
+          start_date: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "pauses"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      end_pause: {
+        Args: { _pause_id: string }
+        Returns: {
+          cancelled_at: string | null
+          created_at: string
+          created_by: string | null
+          end_date: string
+          household_id: string
+          id: string
+          start_date: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "pauses"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      ist_today: { Args: Record<PropertyKey, never>; Returns: string }
+      mark_delivered: {
+        Args: { _household_id: string }
+        Returns: {
+          delivered_at: string
+          delivered_by: string | null
+          delivery_date: string
+          household_id: string
+          id: string
+          litres: number
+          price_per_litre: number
+          status: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "deliveries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      monthly_billing: {
+        Args: { _month: string }
+        Returns: {
+          active: boolean
+          amount: number
+          daily_litres: number
+          delivered_days: number
+          delivered_litres: number
+          has_login: boolean
+          household_id: string
+          household_name: string
+          paused_days: number
+        }[]
+      }
+      owns_household: { Args: { _household_id: string }; Returns: boolean }
+      undo_delivery: { Args: { _household_id: string }; Returns: undefined }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "owner" | "staff" | "household"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +398,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["owner", "staff", "household"],
+    },
   },
 } as const
