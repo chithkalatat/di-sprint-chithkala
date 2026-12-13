@@ -44,12 +44,21 @@ function ResetPasswordPage() {
   }, []);
 
   async function submit() {
-    if (password.length < 8) return toast.error("Use at least 8 characters.");
-    if (password !== confirm) return toast.error("The two passwords do not match.");
+    if (password.length < 8) {
+      toast.error("Use at least 8 characters.");
+      return;
+    }
+    if (password !== confirm) {
+      toast.error("The two passwords do not match.");
+      return;
+    }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
-    if (error) return toast.error("The password could not be saved. Try a different one.");
+    if (error) {
+      toast.error("The password could not be saved. Try a different one.");
+      return;
+    }
     toast.success("Password saved");
     await navigate({ to: "/dashboard", replace: true });
   }
