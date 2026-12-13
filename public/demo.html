@@ -1,0 +1,132 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Gokula Fresh Dairy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9f8;color:#172f31;font:16px 'Segoe UI',sans-serif}header,section,dialog{background:white;border:1px solid #dfe6e4}header{border-width:0 0 1px}main,header>div{max-width:1120px;margin:auto;padding:0 24px}.row,button,nav,.person,.brand{display:flex;align-items:center;gap:10px}.row{justify-content:space-between;flex-wrap:wrap}header>div{min-height:82px}.brand{font-size:21px;font-weight:750;letter-spacing:-.6px}.logo{background:#087561;color:white;padding:9px;border-radius:13px}.logo svg{width:26px;height:26px}svg{display:block;width:18px;height:18px;flex-shrink:0}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #dce4e2;padding:10px 14px;border-radius:9px;font-size:14px}button,select{cursor:pointer;font-weight:600}button:hover{background:#edf6f2}nav{background:#f1f4f3;padding:4px;border-radius:12px;gap:2px}nav button,.plain{background:none;border:0;color:#556765}nav .on{background:white;color:#006c59;box-shadow:0 1px 4px #102c2926}.primary{background:#087562;color:white;border-color:transparent}.primary:hover{background:#005344}small,p,label{color:#607471;font-size:14px}small{display:block;font-weight:400;letter-spacing:0}h1{font-size:32px;letter-spacing:-1px;margin:0 0 5px}h2{font-size:20px;letter-spacing:-.4px;margin:0}p{margin:0}.heading{margin:34px 0 23px}.banner{position:relative;background:#def3eb;border-radius:18px;overflow:hidden;display:flex;padding:32px 30px;margin-bottom:26px;gap:0}.scene{position:absolute;right:0;bottom:0;height:100%;width:auto}.metric{z-index:1;min-width:19%;padding:0 3%;border-left:1px solid #b8d9ce;color:#265c52;font-size:14px;font-weight:500}.metric:first-child{padding-left:0;border:0}.metric b{display:block;color:#064e42;font-size:32px;letter-spacing:-1px;margin-top:7px}.metric svg{display:inline;vertical-align:-4px;margin-right:7px}section,dialog{border-radius:16px;overflow:hidden}section>.row{padding:20px 23px}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:13px 23px;border-top:1px solid #e7ecea;font-size:15px}th{background:#f7faf9;font-size:14px;font-weight:500;color:#576b68}td:last-child,th:last-child{text-align:right}td button{margin-left:auto}.avatar{border-radius:50%;width:35px;height:35px;display:grid;place-items:center;font-weight:600;background:var(--bg);color:var(--fg)}.tag{display:inline-block;padding:5px 10px;border-radius:30px;font-size:14px;background:#eef1f4;color:#516373}.Delivered{color:#08734f;background:#e2f6ec}.Pending{background:#fff2d9;color:#905900}.Paused{background:#eee8ff;color:#6041a3}.search{display:flex;align-items:center;border:1px solid #dce4e2;border-radius:9px;padding-left:12px}.search input{border:0;width:175px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}dialog{width:min(420px,94vw);padding:24px;max-height:85vh;overflow:auto}dialog::backdrop{background:#08252466}dialog .row{margin:14px 0}dialog input{display:block;width:100%;margin:6px 0 16px}footer{padding:24px 0;color:#687876;font-size:14px}#notice{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#143d36;color:white;padding:13px;border-radius:10px;z-index:3}#notice:empty{display:none}.schedule{margin:14px 0}.schedule .row+.row{border-top:1px solid #ddd}select{appearance:none;padding-right:34px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23344' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center}
+@media(max-width:960px){.scene{right:-100px}.metric{min-width:22%}td,th{padding:12px}.location{display:none}}
+@media(max-width:780px){header>div{padding:14px 12px}nav{width:100%;justify-content:space-around}nav button{padding:10px 4px;gap:4px;font-size:14px}main{padding:0 12px}.heading{margin:20px 0 16px}h1{font-size:26px}.banner{padding:18px 12px 86px;justify-content:space-between;margin-bottom:16px}.metric{font-size:13px;padding:0 2%}.metric b{font-size:23px}.metric svg{display:none}.scene{height:86px;right:0}.hide{display:none}section>.row{padding:15px 12px}td,th{padding:12px 8px;font-size:14px}.avatar{width:28px;height:28px}.person{gap:6px}td button{padding:9px}.search{flex:1}.search input{width:100%;min-width:90px}.actions{flex-wrap:nowrap;max-width:100%}.tag{padding:4px 6px}.export span{display:none}}
+</style>
+<header><div class=row><div class=brand><div class=logo id=logo></div>Gokula Fresh Dairy</div><nav></nav><p class=location>Vijayanagar, Mysuru</p></div></header>
+<div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:9px;background:#fff3d8;font-size:14px"><strong>Practice mode</strong> Sample data only <button onclick="if(confirm('Reset all sample deliveries and pauses?')){localStorage.removeItem('gokula-demo-v1');location.reload()}">Reset demo</button><a id="back" href="/" style="color:#075648">Exit demo</a></div><main>Loading deliveries…</main><dialog></dialog><div id=notice role=status></div>
+<template id=land><svg class=scene viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">
+<circle cx="260" cy="64" r="39" fill="#ffda84"/><path fill="white" d="M120 50q2-9 15-9q12-23 30-3q18-3 20 12M321 32q4-11 14-8q8-15 23-2q15-2 15 10"/>
+<path fill="#a8d6b6" d="M10 150Q90 53 240 87Q330 35 420 62V150"/><path fill="#73b497" d="M0 150Q145 60 300 110L420 70V150"/>
+<g fill="#257e68"><ellipse cx="355" cy="78" rx="12" ry="38"/><ellipse cx="379" cy="81" rx="10" ry="30"/><ellipse cx="205" cy="87" rx="8" ry="23"/></g>
+<path fill="#fff6d9" d="M239 106V74l28-22 30 22v32"/><path fill="#d57c51" d="M297 74h40v32h-40"/><path fill="#16554e" d="M230 77l37-30h46l31 30h-47l-30-23-29 23M256 106V85h24v21M263 67h9v9h-9"/>
+<path fill="#b1d779" d="M52 150Q221 90 420 102V150"/><path fill="#459774" d="M125 150Q300 135 420 84V150"/>
+<path fill="#176b58" d="M200 150Q311 117 420 126V150"/>
+<g id="cow" stroke="#173e39" stroke-width="3" stroke-linecap="round"><path d="M115 119v14m8-15v14m18-14v13m-7-14v15m-25-23-4 14"/><rect x="108" y="105" width="37" height="20" rx="8" fill="#fff" stroke="none"/><path fill="#173e39" d="M110 114q1-10 9-8q8 14-9 8m17 9q2-12 11-6l-1 6M140 112l2-10 9 1 2 10-6 2zM139 106l-4-4m16 4 5-4"/></g><use href="#cow" transform="translate(90 12) scale(.78)"/></svg></template>
+<script>
+const names=['Sharma','Rao','Iyer','Khan','Gowda','Thomas','Bhat','Reddy'],qty=[1,.5,2,1,1.5,.5,1,2]
+const today=()=>new Date(Date.now()+19800000).toISOString().slice(0,10)
+const shift=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10)
+function seed(d){
+ let m=d.slice(0,7)
+ return {start:shift(m+'-01',-1).slice(0,7)+'-01',cut:d,changes:{},pauses:[[3,m+'-05',m+'-09'],[7,m+'-20',m+'-22']]}
+}
+function deliveryStatus(s,i,d){
+ if(s.pauses.some(([j,a,b])=>i===j&&a<=d&&d<=b))return 'Paused'
+ return (s.changes[i+d]??(d<s.cut||d===s.cut&&[0,2,4,5,7].includes(i)))?'Delivered':d>today()?'Scheduled':'Pending'
+}
+function change(s,{i,a,b,op},d){
+ const valid=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&shift(x,0)===x
+ if(!Number.isInteger(i)||!names[i]||!valid(a))throw Error('Check your selection.')
+ if(op==='pause'){
+ if(!valid(b)||a<d||b<a||b>shift(d,365))throw Error('Choose dates within the next year.')
+ if(a===d&&deliveryStatus(s,i,d)==='Delivered')throw Error('Already delivered today. Start tomorrow.')
+ if(s.pauses.some(([j,x,y])=>j===i&&a<=y&&b>=x))throw Error('These dates overlap another pause.')
+ s.pauses.push([i,a,b])
+ }else if(op==='resume'){
+ const p=s.pauses.find(([j,x,y])=>i===j&&a===x&&b===y&&y>=d)
+ if(!p)throw Error('Refresh your schedule.')
+ if(a<d)p[2]=shift(d,-1)
+ else s.pauses.splice(s.pauses.indexOf(p),1)
+ if(a<=d)s.changes[i+d]=false
+ }else if(['done','undo'].includes(op)&&a===d&&deliveryStatus(s,i,d)!=='Paused')s.changes[i+d]=op==='done'
+ else throw Error('Check today’s route.')
+ return s
+}
+function bill(s,i,m){
+ let days=[]
+ for(let d=m+'-01';d.startsWith(m);d=shift(d,1))days.push([d,deliveryStatus(s,i,d)])
+ let count=days.filter(x=>x[1]==='Delivered').length, litres=count*qty[i]
+ return {days,count,litres,total:litres*56}
+}
+
+const $=s=>document.querySelector(s),dlg=$('dialog'),paths={
+milk:'M9 3h6v5l3 5v8H6v-8l3-5zM8 3h8M6 14h12M9 7h6',
+Owner:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+Household:'M3 10l9-7 9 7v11h-7v-7h-4v7H3z',
+Delivery:'M2 5h12v12H8M4 17H2V5m12 4h5l3 5v3h-2m-4 0h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+money:'M5 4h14M5 9h14M6 4h4a5 5 0 0 1 0 10H6l8 7',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+tick:'M4 12l5 5L20 6'}
+const icon=k=>`<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width="1.8" stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="${paths[k]}"/></svg>`
+$('#logo').innerHTML=icon('milk')
+let s,rev,currentView='Owner',selectedHome=0,d=today(),month=d.slice(0,7),query='',timer,busy=false
+const money=n=>'₹'+n.toLocaleString('en-IN'),fmt=(x,opts={day:'numeric',month:'short'})=>new Date(x).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',...opts}),tag=x=>'<span class="tag '+x+'">'+x+'</span>'
+function toast(t){$('#notice').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',3500)}
+async function sync(action){
+ if(busy)return
+ busy=true
+ try{
+ let result
+
+ const saved=localStorage.getItem('gokula-demo-v1')
+ result=saved?JSON.parse(saved):{state:seed(today()),rev:0}
+ if(action){change(result.state,action,today());result.rev++}
+ localStorage.setItem('gokula-demo-v1',JSON.stringify(result))
+ if(result.rev!==rev||d!==today()||action){
+ if(d!==today()){d=today();month=d.slice(0,7)}
+ s=result.state;rev=result.rev;render()
+ }
+ if(action){dlg.close();toast({pause:'Pause scheduled',resume:'Delivery schedule restored',done:'Delivery recorded',undo:'Delivery undone'}[action.op])}
+ }catch(e){let msg=e.message||'Connection failed'
+ if(dlg.open&&$('#err'))$('#err').textContent=msg
+ else toast(msg)
+ if(!s)$('main').innerHTML='<p>Unable to load deliveries.</p><button onclick="sync()">Retry</button>'
+ if(action)setTimeout(()=>sync(),100)
+ }finally{busy=false}
+}
+const metrics=items=>'<div class=banner>'+items.map(([k,l,v])=>`<div class=metric>${icon(k)}${l}<b>${v}</b></div>`).join('')+$('#land').innerHTML+'</div>'
+function options(list,n){return list.map((x,i)=>`<option value="${i}" ${i===n?'selected':''}>${x}</option>`).join('')}
+function periods(){
+ let list=[]
+ for(let m=d.slice(0,7);m>=s.start.slice(0,7);m=shift(m+'-01',-1).slice(0,7))list.push(m)
+ return '<select aria-label="Billing month" onchange="month=this.value;render()">'+list.map(m=>`<option ${month===m?'selected':''} value="${m}">${fmt(m+'-01',{month:'long',year:'numeric'})}</option>`).join('')+'</select>'
+}
+function render(){
+ $('nav').innerHTML=['Owner','Delivery','Household'].map(r=>`<button class="${r===currentView?'on':''}" onclick="currentView='${r}';query='';month=d.slice(0,7);render()">${icon(r)}${r}</button>`).join('')
+ let own=currentView==='Owner',home=currentView==='Household',rows=names.map((_,i)=>bill(s,i,month)),sum=k=>rows.reduce((t,r)=>t+r[k],0),states=names.map((_,i)=>deliveryStatus(s,i,d)),r=rows[selectedHome]
+ let head=`<div class="heading row"><div><h1>${own?'Monthly billing':home?names[selectedHome]+' household':'Morning deliveries'}</h1><p>${own?'Vijayanagar, Mysuru · ₹56 per litre':home?qty[selectedHome]+' L daily · ₹56 per litre':fmt(d,{dateStyle:'full'})+' · Vijayanagar'}</p></div>${own?periods():home?'<select aria-label="Choose household" onchange="selectedHome=+this.value;render()">'+options(names,selectedHome)+'</select>':'<button onclick="sync()">Refresh route</button>'}</div>`
+ let banner=metrics(own?[['money','Total billed',money(sum('total'))],['milk','Milk delivered',sum('litres')+' L'],['Household','Households',8]]:home?[['money','Running bill',money(r.total)],['milk','Milk delivered',r.litres+' L'],['tick','Deliveries',r.count]]:[['tick','Delivered',states.filter(x=>x==='Delivered').length+'/8'],['milk','Remaining',qty.reduce((n,q,i)=>n+(states[i]==='Pending'?q:0),0)+' L'],['Household','Paused',states.filter(x=>x==='Paused').length]])
+ let body
+ if(home){
+ let pauses=s.pauses.map(([j,a,b])=>j===selectedHome&&b>=d?`<div class=row><div>${fmt(a)} – ${fmt(b)}<small>Resumes ${fmt(shift(b,1))}</small></div><button onclick="sync({i:selectedHome,a:'${a}',b:'${b}',op:'resume'})">${a<=d?'Resume today':'Cancel pause'}</button></div>`:'').join('')
+ body=`<section class=schedule><div class=row><h2>Today’s milk &nbsp;${tag(states[selectedHome])}</h2><button class=primary onclick="pauseForm()">Pause deliveries</button></div>${pauses}</section><section><div class=row><h2>Delivery history</h2>${periods()}</div>${details(selectedHome)}</section>`
+ }else{
+ body=`<section><div class=row><h2>${own?'Household bills':'Delivery list'}</h2><div class=actions><label class=search>${icon('search')}<input type=search placeholder="Search households" aria-label="Search households" oninput="query=this.value;filterRows()"></label>${own?`<button class=export aria-label="Export CSV" onclick="download()">${icon('download')}<span>Export CSV</span></button>`:''}</div></div><table><thead><tr><th>Household</th>${own?'<th class=hide>Daily plan</th><th>Days</th><th class=hide>Milk delivered</th><th>Amount</th><th>Bill</th>':'<th>Status</th><th>Action</th>'}</tr></thead><tbody>${names.map((n,i)=>{
+ let b=rows[i],st=states[i],color=['#d8f1e8;--fg:#09634c','#e4ecff;--fg:#34549b','#ffe9ce;--fg:#975117','#eee5ff;--fg:#674398'][i%4]
+ return `<tr data-name="${n}"><td><div class=person><span class=avatar style="--bg:${color}">${n[0]}</span><div><strong>${n}</strong>${own?'':'<small>'+qty[i]+' L</small>'}</div></div></td>${own?`<td class=hide>${qty[i]} L</td><td>${b.count}</td><td class=hide>${b.litres} L</td><td><strong>${money(b.total)}</strong></td><td><button class=plain style="color:#007461" onclick="showBill(${i})">View<span class=hide>bill</span></button></td>`:`<td>${tag(st)}</td><td>${st==='Paused'?'Skip':`<button class="${st==='Delivered'?'':'primary'}" onclick="sync({op:'${st==='Delivered'?'undo':'done'}',i:${i},a:d})">${st==='Delivered'?'Undo':icon('tick')+'Done'}</button>`}</td>`}</tr>`
+ }).join('')}</tbody></table><center hidden id=empty>No matching households</center></section>`
+ }
+ $('main').innerHTML=head+banner+body+'<footer>Gokula Fresh Dairy · Demo data · '+'Saved in this browser'+'</footer>'
+ if(!home){$('input').value=query;filterRows()}
+}
+function filterRows(){let any=false;document.querySelectorAll('[data-name]').forEach(el=>{el.hidden=!el.dataset.name.toLowerCase().includes(query.trim().toLowerCase());any||=!el.hidden});$('#empty').hidden=any}
+function details(i){return '<table>'+bill(s,i,month).days.reverse().filter(([a,t])=>a<=d||t==='Paused').map(([a,t])=>`<tr><td>${fmt(a)}</td><td>${tag(t)}</td><td>${money(t==='Delivered'?qty[i]*56:0)}</td></tr>`).join('')+'</table>'}
+function modal(title,content){dlg.innerHTML=`<div class=row><h2>${title}</h2><button onclick="dlg.close()">Close</button></div>${content}`;dlg.showModal()}
+function showBill(i){let b=bill(s,i,month);modal(names[i]+' · '+money(b.total),`<p>${fmt(month+'-01',{month:'long',year:'numeric'})} · ${b.count} days × ${qty[i]} L × ₹56</p><br>${details(i)}`)}
+function pauseForm(){
+ let a=deliveryStatus(s,selectedHome,d)==='Delivered'?shift(d,1):d
+ modal('Pause deliveries',`<p>Both dates are included. Paused days cost ₹0.</p><br><form><label>First paused day<input type=date required min="${a}" max="${shift(d,365)}" value="${a}"></label><label>Last paused day<input type=date required min="${a}" max="${shift(d,365)}" value="${a}"></label><p id=err role=alert></p><button class=primary>Confirm pause</button></form>`)
+ let f=$('form');f.elements[0].onchange=()=>{f.elements[1].min=f.elements[0].value;if(f.elements[1].value<f.elements[0].value)f.elements[1].value=f.elements[0].value}
+ f.onsubmit=e=>{e.preventDefault();sync({op:'pause',i:selectedHome,a:f.elements[0].value,b:f.elements[1].value})}
+}
+function download(){
+ let csv=['Household,Month,Daily litres,Delivered days,Litres,Amount INR',...names.map((n,i)=>{let b=bill(s,i,month);return [n,month,qty[i],b.count,b.litres,b.total].join(',')})].join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Gokula-'+month+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+if(location.protocol==='file:')$('#back').remove()
+sync();setInterval(()=>{if(!document.hidden&&!dlg.open)sync()},10000)
+</script></html>
+
