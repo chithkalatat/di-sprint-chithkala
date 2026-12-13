@@ -69,9 +69,16 @@ function Index() {
           <p className="mt-4 max-w-xl text-base opacity-90 sm:text-lg">
             Gokula Fresh Dairy's delivery book — deliveries, pauses and monthly bills in one place.
           </p>
-          <Button asChild size="lg" variant="secondary" className="mt-8 h-12 px-8 text-base">
-            <Link to="/dashboard">Open my dashboard</Link>
-          </Button>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Button asChild size="lg" variant="secondary" className="h-12 px-8 text-base">
+              <a href="/demo.html">Try the demo</a>
+            </Button>
+            <Link className="font-semibold underline underline-offset-4" to="/dashboard">
+              Open my dashboard
+            </Link>
+          </div>
+          <p className="mt-3 text-sm">Explore eight sample households. Demo changes stay in this browser.</p>
+
         </section>
 
         <section className="mt-8 grid gap-4 sm:grid-cols-3">
