@@ -1,37 +1,76 @@
 # Gokula Fresh Dairy
 
-A milk delivery and billing app for a fictional dairy in Vijayanagar, Mysuru. The dairy serves 180 homes, spends two days a month billing and receives about 12 disputes. This prototype uses eight sample subscriptions to demonstrate a daily record that families, the route team and the owner can check.
+[Open the app](https://gokula-milk-route.lovable.app/) · [Try all three roles without signing in](https://gokula-milk-route.lovable.app/demo.html) · [Read the three-slide pitch](./pitch.pdf)
 
-## Try it
+## Why a missed pause matters
 
-Choose **Try the demo** on the homepage or open public/demo.html in a browser. Practice mode stores fictional records in the current browser only. Reset demo restores the examples. It never reads or updates Supabase.
+Gokula Fresh Dairy is a fictional family dairy in Vijayanagar, Mysuru. Staff tick off 180 morning deliveries in a notebook. A travel request sent by phone or WhatsApp can miss the route book. The owner spends two days each month calculating bills and handles about 12 disputes. For a family buying one litre a day, five wrongly charged mornings add ₹280.
 
-1. Choose Household and select Rao. Pause today and confirm.
-2. In Delivery, check that Rao is paused and has no Done button.
-3. Resume today in Household. In Delivery, tap Done on Rao's row.
-4. In Owner, open Rao's bill. Half a litre adds ₹28. Undo the delivery and check that the total falls by ₹28.
-5. Check Khan's pause from the 5th through the 9th and Reddy's from the 20th through the 22nd. Export the monthly CSV.
+## Try one delivery in 90 seconds
 
-## Signed-in app
+Use the [practice demo](https://gokula-milk-route.lovable.app/demo.html) in a single browser. It stores fictional data locally. **Reset demo** restores the original eight homes and removes practice changes. The separate signed-in app uses Supabase to share records across devices.
 
-Lovable generated the React, TypeScript and TanStack Start project. Supabase supplies Auth, Postgres and Realtime. Codex added the standalone practice mode and its workflow test. The signed-in dashboards use the shared database. The practice view is a separate implementation and should be tested separately.
+1. **Household** — Choose Rao and note the running bill. Select **Pause deliveries**, keep both dates on today and confirm. Both dates count.
+2. **Delivery** — Find Rao, 0.5 L. The route shows **Paused** and **Skip**. Staff cannot confirm this stop.
+3. **Household** — Select **Resume today**. No charge appears until milk is delivered.
+4. **Delivery** — Tap **Done** beside Rao. The half-litre delivery adds 0.5 × ₹56 = **₹28**.
+5. **Owner** — Find Rao, open **View bill** and check today's line. Refresh to see the change persist. Select **Export CSV** to download all eight bills for the selected month.
+6. **Delivery** — Tap **Undo** beside Rao. Return to **Owner** to check that the bill falls by ₹28.
 
-- Households manage pauses and review their delivery calendar and running bill.
-- Staff mark or undo today's deliveries. Paused dates are inclusive and automatically expire.
-- The owner manages subscriptions and invitations, reviews each monthly bill and downloads CSVs.
+For a second check, open Khan's bill and look at the 5th through the 9th. Each paused date shows ₹0. Reddy has a separate pause from the 20th through the 22nd. Use the current sample month for these examples.
 
-India time determines the delivery date. The bill sums the confirmed litres at the recorded rate for each delivery. The sample rate is ₹56/L. A 30-day month with all scheduled deliveries confirmed except the two sample pauses totals ₹15,344.
+## What changes for the dairy
 
-## Set up the live project
+The family enters dates directly. Staff see which stops to skip on their phone. The owner can trace each rupee back to a delivery and review exceptions instead of adding up paper ticks.
 
-Keep the existing Lovable Supabase connection if configured. In the linked database, check for households, deliveries, pauses, user_roles and app_settings. Verify eight seeded households. The migration in supabase/migrations is intended for a fresh project. Do not rerun the seed on a populated database.
+| Monthly measure | Brief baseline | Pilot target | Working |
+|---|---:|---:|---|
+| Billing work | 2 days | 4 hours | Assume 8 hours/day. Today takes 16 hours. Reviewing 180 bills at 1 minute each takes 3 hours. Allow 1 hour for corrections. Saving = 16 − 4 = **12 hours (75%)**. |
+| Disputes | About 12 | About 6 | If clearer delivery records prevent half, 12 × 50% = **6 fewer disputes**. |
 
-For a fresh copy, configure the Supabase connection using the variables in .env.example. Keep admin credentials exclusively in the server environment. The account invitation and listing functions require SUPABASE_SERVICE_ROLE_KEY on the server. The client uses the project URL and publishable key. Use invitation-only sign-in and allow the published origin's /reset-password URL for invites and resets.
+These are projections. No live pilot has measured savings yet. Time the first full billing cycle and count disputed bills for the same 180 homes, including the reason for each dispute. If review takes two minutes per home, billing takes 6 + 1 = 7 hours and saves 9 hours.
 
-The migration creates sample households but no owner login. In the project you administer, check existing owners first. If none exists, create your own confirmed user in Supabase Authentication. Copy its user UUID, then add a row in public.user_roles with that user_id and role owner. Leave generated fields at their defaults. Sign in and use the owner account panel to invite a staff user and a household linked to the existing Rao row. Each invitee sets their own password. Test with separate browser profiles.
+## Check the arithmetic
 
-## Develop and check
+A worked **30-day example** assumes every scheduled delivery is confirmed except the listed pauses. The app shows actual confirmations in its selected calendar month, so a running bill will differ.
 
-Use Node 24 with npm. Copy .env.example to .env locally and supply your project configuration. Run npm ci --legacy-peer-deps, npm run dev, npm test, node demo-check.mjs and npm run build. The demo check runs with jsdom. The production app requires a server runtime for account management. Use Lovable Publish for the connected project.
+| Household | L/day | Pause dates | Confirmed days | Litres | Bill at ₹56/L |
+|---|---:|---|---:|---:|---:|
+| Sharma | 1 | — | 30 | 30 | ₹1,680 |
+| Rao | 0.5 | — | 30 | 15 | ₹840 |
+| Iyer | 2 | — | 30 | 60 | ₹3,360 |
+| Khan | 1 | 5–9 | 25 | 25 | ₹1,400 |
+| Gowda | 1.5 | — | 30 | 45 | ₹2,520 |
+| Thomas | 0.5 | — | 30 | 15 | ₹840 |
+| Bhat | 1 | — | 30 | 30 | ₹1,680 |
+| Reddy | 2 | 20–22 | 27 | 54 | ₹3,024 |
+| **Total** | **9.5** | **8 paused stops** | **232** | **274** | **₹15,344** |
 
-Before sharing, test the published URL in a private window, then confirm the signed-in workflow against the real project. Check that a household pause reaches staff, Done updates the owner's bill, and Undo reverses the amount. Keep the pitch PDF in the repository root.
+9.5 L × 30 = 285 L scheduled. Khan skips 5 L and Reddy skips 6 L. That leaves 274 L × ₹56 = ₹15,344. Charging for every date would add **₹616 in incorrect charges**. This amount represents milk the families did not receive.
+
+## How the app works
+
+- **Signed-in app** — React, TypeScript, TanStack Start and Tailwind CSS. Supabase Auth links users to roles. Postgres stores households, pauses, deliveries and rates. Realtime refreshes the dashboards when records change.
+- **Billing** — The database sums confirmed litres at the price recorded on each delivery. A pending or paused stop adds nothing. The calendar uses India time. Each household has at most one delivery record per day.
+- **Code map** — Role screens live under `src/routes/_authenticated/`. See `src/lib/dairy.ts` for billing and date helpers, `supabase/migrations/` for database rules and `public/demo.html` for the separate practice implementation.
+- **Scope** — Eight fictional households illustrate the workflow. The public demo does not share state across devices. A production rollout would need verified account access, invitation settings and a real route pilot.
+
+## Run and test
+
+Open `public/demo.html` in a browser for the standalone demo. For the full app, install Node 24 and run these commands from the repository root.
+
+```sh
+npm install --legacy-peer-deps
+npm test
+node demo-check.mjs
+npm run build
+npm run dev
+```
+
+For a fresh database, use your own Supabase project and apply the SQL files in chronological order once. Set the Supabase URL and publishable key for the client and server using the names in `src/integrations/supabase/`. Configure the admin key only in the server environment. Create the first owner in Auth and link its UUID in `user_roles`. Link a test household to an existing row through `households.user_id`. Allow the deployed site's exact `/reset-password` URL for recovery. Keep credentials out of the repository.
+
+Vitest covers billing, date logic and routing. The separate demo check exercises pause, resume, blocked stops, undo, duplicate taps, conflicting dates, a cross-month pause and the eight bills above. To test live synchronization, use separate signed-in sessions for the household, staff and owner and repeat the Rao workflow.
+
+## AI tools used
+
+I used **Lovable** to generate the initial application, dashboards and Supabase integration. I used **ChatGPT and Codex** to refine the workflow, build the standalone demo, check billing cases and prepare the documentation and pitch. GitHub stores the code and Lovable hosts the app.
