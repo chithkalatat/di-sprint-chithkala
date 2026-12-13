@@ -17,7 +17,7 @@ Use the [practice demo](https://gokula-milk-route.lovable.app/demo.html) in a si
 5. **Owner** — Find Rao, open **View bill** and check today's line. Refresh to see the change persist. Select **Export CSV** to download all eight bills for the selected month.
 6. **Delivery** — Tap **Undo** beside Rao. Return to **Owner** to check that the bill falls by ₹28.
 
-For a second check, open Khan's bill and look at the 5th through the 9th. Each paused date shows ₹0. Reddy has a separate pause from the 20th through the 22nd. Use the current sample month for these examples.
+For a second check, open Patel's bill and look at the 5th through the 9th. Each paused date shows ₹0. Reddy has a separate pause from the 20th through the 22nd. Use the current sample month for these examples.
 
 ## What changes for the dairy
 
@@ -39,14 +39,14 @@ A worked **30-day example** assumes every scheduled delivery is confirmed except
 | Sharma | 1 | — | 30 | 30 | ₹1,680 |
 | Rao | 0.5 | — | 30 | 15 | ₹840 |
 | Iyer | 2 | — | 30 | 60 | ₹3,360 |
-| Khan | 1 | 5–9 | 25 | 25 | ₹1,400 |
+| Patel | 1 | 5–9 | 25 | 25 | ₹1,400 |
 | Gowda | 1.5 | — | 30 | 45 | ₹2,520 |
 | Thomas | 0.5 | — | 30 | 15 | ₹840 |
 | Bhat | 1 | — | 30 | 30 | ₹1,680 |
 | Reddy | 2 | 20–22 | 27 | 54 | ₹3,024 |
 | **Total** | **9.5** | **8 paused stops** | **232** | **274** | **₹15,344** |
 
-9.5 L × 30 = 285 L scheduled. Khan skips 5 L and Reddy skips 6 L. That leaves 274 L × ₹56 = ₹15,344. Charging for every date would add **₹616 in incorrect charges**. This amount represents milk the families did not receive.
+9.5 L × 30 = 285 L scheduled. Patel skips 5 L and Reddy skips 6 L. That leaves 274 L × ₹56 = ₹15,344. Charging for every date would add **₹616 in incorrect charges**. This amount represents milk the families did not receive.
 
 ## How the app works
 
