@@ -50,10 +50,16 @@ A worked **30-day example** assumes every scheduled delivery is confirmed except
 
 ## How the app works
 
-- **Signed-in app** — React, TypeScript, TanStack Start and Tailwind CSS. Supabase Auth links users to roles. Postgres stores households, pauses, deliveries and rates. Realtime refreshes the dashboards when records change.
+- **Signed-in app** — React, JavaScript, TanStack Start and Tailwind CSS. Supabase Auth links users to roles. Postgres stores households, pauses, deliveries and rates. Realtime refreshes the dashboards when records change.
 - **Billing** — The database sums confirmed litres at the price recorded on each delivery. A pending or paused stop adds nothing. The calendar uses India time. Each household has at most one delivery record per day.
-- **Code map** — Role screens live under `src/routes/_authenticated/`. See `src/lib/dairy.ts` for billing and date helpers, `supabase/migrations/` for database rules and `public/demo.html` for the separate practice implementation.
+- **Code map** — Role screens live under `src/routes/_authenticated/`. See `src/lib/dairy.js` for billing and date helpers, `supabase/migrations/` for database rules and `public/demo.html` for the separate practice implementation.
 - **Scope** — Eight fictional households illustrate the workflow. The public demo does not share state across devices. A production rollout would need verified account access, invitation settings and a real route pilot.
+
+## JavaScript project layout
+
+Edit the signed-in React screens in `src/routes/_authenticated/owner.jsx`, `staff.jsx` and `household.jsx`. Shared utilities use .js and components use .jsx. The public demo remains in `public/demo.html`. Run `npm run dev` and use the printed local address with /demo.html or /auth. A local authenticated session uses the configured Supabase database.
+
+TanStack Start generates its own route declarations under the ignored .tanstack folder during dev, build and test. The small tsconfig.json lets Lovable read path aliases from jsconfig.json. No TypeScript application source needs editing.
 
 ## Run and test
 
